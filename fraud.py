@@ -31,7 +31,7 @@ df = pd.DataFrame({
 with st.expander("Records of Fraud"): st.dataframe(df)
 
 X = df[['Amount','Hour']]
-y = df['Is_Fraud']
+y = df['Fraud']
 
 X_train, X_test, y_train, y_test = train_test_split(
     X, y, test_size=0.2, random_state=42)
