@@ -27,6 +27,20 @@ df = pd.DataFrame({
                1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
                1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
 })
+st.subheader("📁 Summary of the Data")
+
+col1, col2, col3 = st.columns(3)
+col1.metric("Total Transactions", len(df))
+col2.metric("Fraud Cases", int(df["Fraud"].sum()))
+col3.metric("Normal Cases", int((df["Fraud"] == 0).sum()))
+
+st.write("Average amount - Normal vs Fraud:")
+st.bar_chart(df.groupby("Fraud")["Amount"].mean())
+
+st.write("Amount vs Hour (1 = Fraud, 0 = Normal):")
+st.scatter_chart(df, x="Hour", y="Amount", color="Fraud")
+
+st.divider()
    
 with st.expander("Records of Fraud"): st.dataframe(df)
 
@@ -39,7 +53,7 @@ X_train, X_test, y_train, y_test = train_test_split(
 model = RandomForestClassifier(random_state=42)
 model.fit(X_train, y_train)
 
-st.subheader("📊 How well is the model catching fraud?")
+
 st.caption("Accuracy can lie when fraud is rare, so check Recall: of all real fraud, how many did we catch?")
 
 pred = model.predict(X_test)
