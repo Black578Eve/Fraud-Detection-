@@ -34,6 +34,8 @@ col2.metric("Precision", round(precision_score(y_test, pred, zero_division=0), 1
 col3.metric("Recall", round(recall_score(y_test, pred, zero_division=0), 2))
 col4.metric("F1 Score", round(f1_score(y_test, pred, zero_division=0), 2))
 
+st.divider()
+
 st.subheader("Confusion Matrix")
 st.write(confusion_matrix(y_test, pred))
 
