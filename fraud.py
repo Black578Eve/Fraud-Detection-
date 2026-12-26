@@ -5,7 +5,13 @@ from sklearn.ensemble import RandomForestClassifier
 from sklearn.metrics import accuracy_score, precision_score, recall_score, f1_score
 from sklearn.metrics import confusion_matrix, classification_report
 
+st.set_page_config(page_title="Fraud Detection", page_icon="👾", layout="wide")
+
 st.title("👾Fraud Detection")
+st.caption("Can Machine Learning catch a fraudulent transaction before the money leaves?")
+st.write("This model checks **Amount** and **Hour of transaction** to flag suspicious activity. Big amount + strange hour = high risk.")
+st.info("Built with Random Forest | Trained on past transactions, tested on transactions it has never seen")
+st.divider()
 
 data = {
     'Amount': [500,800,1200,2000,150000,200000,700,900,180000,1000,
@@ -27,6 +33,9 @@ X_train, X_test, y_train, y_test = train_test_split(
 model = RandomForestClassifier(random_state=42)
 model.fit(X_train, y_train)
 
+st.subheader("📊 How well is the model catching fraud?")
+st.caption("Accuracy can lie when fraud is rare, so check Recall: of all real fraud, how many did we catch?")
+
 pred = model.predict(X_test)
 col1,col2,col3,col4 = st.columns(4)
 col1.metric("Accuracy", round(accuracy_score(y_test, pred), 1))
@@ -34,10 +43,13 @@ col2.metric("Precision", round(precision_score(y_test, pred, zero_division=0), 1
 col3.metric("Recall", round(recall_score(y_test, pred, zero_division=0), 2))
 col4.metric("F1 Score", round(f1_score(y_test, pred, zero_division=0), 2))
 
-st.divider()
+
 
 st.subheader("Confusion Matrix")
 st.write(confusion_matrix(y_test, pred))
 
 st.subheader("Classification Report")
 st.text(classification_report(y_test, pred, zero_division=0))
+
+st.divider()
+st.caption("🚨 Demo project with sample data. A real bank system would use location, device, card type, and spending history too.")
